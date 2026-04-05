@@ -4,6 +4,16 @@ API REST em Java Spring Boot para gerenciamento de Clientes e Transações DimDi
 
 ---
 
+## Integrantes do Grupo
+
+| Nome | RM |
+|------|----|
+| Gabriel Wu Castro | 560210 |
+| Fábio Henrique de Souza Eduardo | 560416 |
+| Renato Kenji Sugaki | 559810 |
+
+---
+
 ## Tecnologias
 
 - Java 17
