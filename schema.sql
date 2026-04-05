@@ -1,0 +1,37 @@
+-- ============================================================
+-- DDL - DimDim API - Checkpoint 2 FIAP
+-- Banco: Azure SQL Server
+-- ============================================================
+
+-- Tabela MASTER: TB_CLIENTE
+CREATE TABLE TB_CLIENTE (
+    ID_CLIENTE  BIGINT          IDENTITY(1,1)   NOT NULL,
+    NM_CLIENTE  VARCHAR(100)                    NOT NULL,
+    DS_EMAIL    VARCHAR(150)                    NOT NULL,
+    NR_CPF      VARCHAR(14)                     NOT NULL,
+    NR_TELEFONE VARCHAR(20)                     NULL,
+
+    CONSTRAINT PK_CLIENTE   PRIMARY KEY (ID_CLIENTE),
+    CONSTRAINT UQ_EMAIL     UNIQUE      (DS_EMAIL),
+    CONSTRAINT UQ_CPF       UNIQUE      (NR_CPF)
+);
+
+-- Tabela DETAIL: TB_TRANSACAO
+CREATE TABLE TB_TRANSACAO (
+    ID_TRANSACAO    BIGINT          IDENTITY(1,1)   NOT NULL,
+    ID_CLIENTE      BIGINT                          NOT NULL,
+    VL_TRANSACAO    DECIMAL(15,2)                   NOT NULL,
+    DS_DESCRICAO    VARCHAR(200)                    NOT NULL,
+    TP_TRANSACAO    VARCHAR(20)                     NOT NULL,   -- PIX, TED, DOC, BOLETO
+    ST_TRANSACAO    VARCHAR(20)     DEFAULT 'PENDENTE' NOT NULL, -- PENDENTE, CONCLUIDA, CANCELADA
+    DT_TRANSACAO    DATETIME2       DEFAULT GETDATE() NOT NULL,
+
+    CONSTRAINT PK_TRANSACAO     PRIMARY KEY (ID_TRANSACAO),
+    CONSTRAINT FK_TRANSACAO_CLIENTE FOREIGN KEY (ID_CLIENTE)
+        REFERENCES TB_CLIENTE (ID_CLIENTE)
+        ON DELETE CASCADE
+);
+
+-- Indices
+CREATE INDEX IDX_TRANSACAO_CLIENTE ON TB_TRANSACAO (ID_CLIENTE);
+CREATE INDEX IDX_TRANSACAO_STATUS  ON TB_TRANSACAO (ST_TRANSACAO);

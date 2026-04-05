@@ -1,0 +1,79 @@
+{
+  "clientes": {
+    "GET_todos": {
+      "method": "GET",
+      "url": "https://SEU_APP.azurewebsites.net/api/clientes"
+    },
+    "GET_por_id": {
+      "method": "GET",
+      "url": "https://SEU_APP.azurewebsites.net/api/clientes/1"
+    },
+    "POST_criar": {
+      "method": "POST",
+      "url": "https://SEU_APP.azurewebsites.net/api/clientes",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "Steves Jobs",
+        "email": "steves@dimdim.com.br",
+        "cpf": "123.456.789-00",
+        "telefone": "(11) 99999-0000"
+      }
+    },
+    "PUT_atualizar": {
+      "method": "PUT",
+      "url": "https://SEU_APP.azurewebsites.net/api/clientes/1",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "nome": "Steves Jobs Jr",
+        "email": "steves.jr@dimdim.com.br",
+        "cpf": "123.456.789-00",
+        "telefone": "(11) 98888-1111"
+      }
+    },
+    "DELETE": {
+      "method": "DELETE",
+      "url": "https://SEU_APP.azurewebsites.net/api/clientes/1"
+    }
+  },
+  "transacoes": {
+    "GET_todas": {
+      "method": "GET",
+      "url": "https://SEU_APP.azurewebsites.net/api/transacoes"
+    },
+    "GET_por_id": {
+      "method": "GET",
+      "url": "https://SEU_APP.azurewebsites.net/api/transacoes/1"
+    },
+    "GET_por_cliente": {
+      "method": "GET",
+      "url": "https://SEU_APP.azurewebsites.net/api/transacoes/cliente/1"
+    },
+    "POST_criar": {
+      "method": "POST",
+      "url": "https://SEU_APP.azurewebsites.net/api/transacoes",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "valor": 250.00,
+        "descricao": "Pagamento via DimDim",
+        "tipo": "PIX",
+        "status": "PENDENTE",
+        "cliente": { "id": 1 }
+      }
+    },
+    "PUT_atualizar": {
+      "method": "PUT",
+      "url": "https://SEU_APP.azurewebsites.net/api/transacoes/1",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "valor": 250.00,
+        "descricao": "Pagamento via DimDim - atualizado",
+        "tipo": "PIX",
+        "status": "CONCLUIDA"
+      }
+    },
+    "DELETE": {
+      "method": "DELETE",
+      "url": "https://SEU_APP.azurewebsites.net/api/transacoes/1"
+    }
+  }
+}
